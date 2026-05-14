@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO + AI SEO Portfolio Overview — GHP Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ghp-navy: #1E2F8F;
+    --ghp-navy-dark: #152265;
+    --ghp-gold: #F5B21E;
+    --ghp-gold-soft: #FFF4D6;
+    --ink: #0E1020;
+    --ink-soft: #4A4E6B;
+    --ink-mute: #8B8FA8;
+    --paper: #FFFFFF;
+    --paper-tinted: #FAFAFD;
+    --paper-sunk: #F3F4FA;
+    --border: #E8E9F2;
+    --border-strong: #D0D2E3;
+    --green-soft: #EFFAE5;
+    --green: #2C7A32;
+    --red-soft: #FDEDED;
+    --red: #C0392B;
+    --blue-soft: #EEF4FF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink); background: var(--paper);
+    line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  body { max-width: 1000px; margin: 0 auto; }
+  .wrap { padding: 50px 60px 40px 60px; }
+
+  /* MASTHEAD */
+  .masthead {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 28px; border-bottom: 2px solid var(--ghp-navy);
+  }
+  .masthead-left { display: flex; align-items: center; gap: 18px; }
+  .ghp-logo {
+    width: 64px; height: 64px; border-radius: 8px; object-fit: cover;
+    background: var(--paper-sunk); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-weight: 800; font-size: 22px;
+    color: var(--ghp-navy); letter-spacing: -1px;
+  }
+  .masthead-client { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+  .masthead-client-name { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: var(--ghp-navy); letter-spacing: -0.3px; }
+  .masthead-right { text-align: right; }
+  .masthead-prep { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  .impactful-wordmark { font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 800; color: var(--ink); letter-spacing: -0.8px; }
+  .impactful-wordmark span { color: var(--ghp-navy); }
+
+  /* NAV */
+  .nav-wrap { position: sticky; top: 0; background: var(--paper); z-index: 10; border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: 1000px; margin: 0 auto; padding: 0 60px; display: flex; align-items: center; gap: 4px; }
+  .nav-tab { padding: 18px 22px; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; border-bottom: 3px solid transparent; transition: all 0.15s; cursor: pointer; }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active { color: var(--ghp-navy); border-bottom-color: var(--ghp-gold); }
+
+  /* SECTIONS */
+  .section { padding: 60px 0 40px 0; scroll-margin-top: 70px; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--ghp-navy); font-weight: 700; margin-bottom: 14px;
+  }
+  .section-label:before { content: ""; width: 20px; height: 2px; background: var(--ghp-gold); }
+  .section-title {
+    font-family: 'Fraunces', serif; font-size: 38px; font-weight: 700;
+    line-height: 1.1; letter-spacing: -0.8px; color: var(--ink); margin-bottom: 14px;
+  }
+  .section-title .accent { color: var(--ghp-navy); font-style: italic; font-weight: 400; }
+  .section-intro { font-size: 15px; color: var(--ink-soft); max-width: 720px; margin-bottom: 32px; line-height: 1.6; }
+
+  /* HERO */
+  .hero { display: grid; grid-template-columns: 70px 1fr; gap: 24px; align-items: start; margin-bottom: 36px; }
+  .hero-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--ghp-navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .hero-icon svg { width: 28px; height: 28px; stroke: var(--ghp-gold); fill: none; stroke-width: 2; }
+  .hero-title { font-family: 'Fraunces', serif; font-size: 46px; font-weight: 700; line-height: 1.05; letter-spacing: -1.2px; color: var(--ink); }
+  .hero-title .accent { color: var(--ghp-navy); font-style: italic; font-weight: 400; }
+  .hero-dot { display: inline-block; width: 10px; height: 10px; background: var(--ghp-gold); border-radius: 50%; margin-left: 4px; vertical-align: middle; transform: translateY(-14px); }
+  .hero-subtitle { margin-top: 16px; font-size: 15px; color: var(--ink-soft); max-width: 640px; line-height: 1.6; }
+
+  /* PILLS */
+  .pills { display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
+  .pill { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 10px 20px 10px 14px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink); background: var(--paper); }
+  .pill-icon { width: 22px; height: 22px; background: var(--ghp-gold); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: var(--ghp-navy); }
+  .pill-icon svg { width: 13px; height: 13px; }
+
+  /* COVERAGE CARDS */
+  .coverage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+  .coverage-card {
+    background: var(--paper); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 24px 26px; position: relative;
+  }
+  .coverage-card.featured {
+    background: var(--ghp-navy); color: var(--paper); border-color: var(--ghp-navy);
+  }
+  .coverage-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--ink-soft); font-weight: 700; margin-bottom: 10px;
+  }
+  .coverage-card.featured .coverage-label { color: var(--ghp-gold); }
+  .coverage-stat {
+    font-family: 'Fraunces', serif; font-size: 42px; font-weight: 700;
+    line-height: 1; letter-spacing: -1px; color: var(--ghp-navy); margin-bottom: 6px;
+  }
+  .coverage-card.featured .coverage-stat { color: var(--paper); }
+  .coverage-headline {
+    font-family: 'Fraunces', serif; font-size: 17px; font-weight: 600;
+    margin-bottom: 8px; line-height: 1.3;
+  }
+  .coverage-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+  .coverage-card.featured .coverage-desc { color: rgba(255,255,255,0.85); }
+
+  /* RALLY */
+  .rally { background: var(--ink); color: var(--paper); border-radius: 999px; padding: 18px 36px; font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; text-align: center; display: inline-block; letter-spacing: -0.3px; margin-bottom: 18px; position: relative; }
+  .rally:before { content: ""; position: absolute; left: -4px; top: -4px; width: 12px; height: 12px; background: var(--ghp-gold); border-radius: 50%; }
+  .rally-sub { font-size: 14px; color: var(--ink-soft); max-width: 660px; }
+  .rally-sub strong { color: var(--ink); font-weight: 700; }
+
+  /* HIGHLIGHT CARDS GRID */
+  .highlight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 26px; }
+  .highlight {
+    background: var(--paper); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; position: relative; overflow: hidden;
+  }
+  .highlight-kicker { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--ghp-gold); font-weight: 800; margin-bottom: 6px; }
+  .highlight-name { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 6px; letter-spacing: -0.3px; }
+  .highlight-stat {
+    font-family: 'Fraunces', serif; font-size: 28px; font-weight: 700;
+    line-height: 1; color: var(--ghp-navy); margin-bottom: 4px; letter-spacing: -0.6px;
+  }
+  .highlight-detail { font-size: 12px; color: var(--ink-soft); }
+  .highlight-detail strong { color: var(--green); font-weight: 700; }
+
+  /* DELIVERABLES (SOP) */
+  .deliverables { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin-bottom: 8px; }
+  .deliverables li { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; font-size: 13.5px; color: var(--ink); font-weight: 500; line-height: 1.45; }
+  .check { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--ghp-navy); display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .check svg { width: 12px; height: 12px; stroke: var(--ghp-gold); stroke-width: 3.5; fill: none; }
+
+  /* AI CALLOUT */
+  .ai-callout {
+    background: linear-gradient(135deg, var(--ghp-navy) 0%, #2844B8 100%);
+    color: white; border-radius: 14px; padding: 24px 26px;
+    margin-bottom: 28px; position: relative; overflow: hidden;
+  }
+  .ai-callout:before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 20%, rgba(245, 178, 30, 0.2) 0%, transparent 38%),
+                radial-gradient(circle at 85% 80%, rgba(245, 178, 30, 0.12) 0%, transparent 42%);
+  }
+  .ai-callout > * { position: relative; z-index: 1; }
+  .ai-callout-kicker { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--ghp-gold); font-weight: 800; margin-bottom: 8px; }
+  .ai-callout-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; line-height: 1.15; margin-bottom: 10px; letter-spacing: -0.3px; }
+  .ai-callout-body { font-size: 13px; color: rgba(255,255,255,0.84); line-height: 1.55; }
+
+  /* PERFORMANCE TABLES */
+  .perf-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    background: var(--paper); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .perf-table thead { background: var(--paper-sunk); }
+  .perf-table th {
+    text-align: right; padding: 12px 14px;
+    font-size: 9.5px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--ink-soft);
+    border-bottom: 1px solid var(--border);
+  }
+  .perf-table th:first-child { text-align: left; }
+  .perf-table td {
+    padding: 11px 14px; border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 500;
+  }
+  .perf-table tr:last-child td { border-bottom: none; }
+  .perf-table td.num { text-align: right; }
+  .perf-table td.row-name { font-weight: 600; }
+  .ai-badge {
+    display: inline-block; font-size: 8.5px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--ghp-navy); background: var(--ghp-gold-soft);
+    padding: 2px 7px; border-radius: 4px; margin-left: 8px; vertical-align: middle;
+    border: 1px solid var(--ghp-gold);
+  }
+  .trend-up { color: var(--green); font-weight: 700; }
+  .trend-down { color: var(--red); font-weight: 700; }
+  .trend-flat { color: var(--ink-mute); }
+
+  .table-note {
+    font-size: 11.5px; color: var(--ink-mute); text-align: right;
+    margin-top: -10px; margin-bottom: 24px;
+  }
+
+  /* PROCESS STEPS */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+  .step { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 18px 16px; }
+  .step-num { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--ghp-navy); color: var(--ghp-gold); font-family: 'Fraunces', serif; font-weight: 700; font-size: 14px; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .step-title { font-family: 'Fraunces', serif; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; letter-spacing: -0.1px; }
+  .step-desc { font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; }
+
+  /* PARTNERSHIP */
+  .partnership { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 30px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 50px 0 28px 0; }
+  .partnership-text { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  .partnership-logo { font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 800; color: var(--ink); letter-spacing: -0.7px; }
+  .partnership-logo span { color: var(--ghp-navy); }
+
+  /* FOOTER */
+  .footer { text-align: center; font-size: 11px; color: var(--ink-soft); letter-spacing: 1.5px; text-transform: uppercase; padding-bottom: 40px; }
+  .footer strong { color: var(--ink); font-weight: 700; letter-spacing: 2px; }
+
+  @media print {
+    .nav-wrap { display: none; }
+    body { max-width: none; }
+    .wrap { padding: 32px 42px; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="masthead-left">
+      <img src="data:image/jpeg;base64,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" alt="GHP Management" class="ghp-logo" />
+      <div>
+        <div class="masthead-client">Prepared For</div>
+        <div class="masthead-client-name">GHP Management</div>
+      </div>
+    </div>
+    <div class="masthead-right">
+      <div class="masthead-prep">Prepared By</div>
+      <div class="impactful-wordmark">Impactful<span>.</span></div>
+    </div>
+  </header>
+</div>
+
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <a href="#overview" class="nav-tab active">Overview</a>
+    <a href="#seo" class="nav-tab">SEO Performance</a>
+    <a href="#ai" class="nav-tab">AI SEO Performance</a>
+    <a href="#process" class="nav-tab">Process</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ============ OVERVIEW ============ -->
+  <section id="overview" class="section">
+    <div class="hero">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.5-4.5"></path><path d="M8 11h6"></path><path d="M11 8v6"></path></svg>
+      </div>
+      <div>
+        <h1 class="hero-title">SEO + AI SEO <span class="accent">Portfolio Overview</span><span class="hero-dot"></span></h1>
+        <p class="hero-subtitle">A snapshot of how GHP communities are performing across traditional Google search and the emerging AI search landscape — covering January through April 2026.</p>
+      </div>
+    </div>
+
+    <div class="pills">
+      <div class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 17V9m6 8V5m6 12v-6" stroke="currentColor" stroke-width="2" fill="none"/></svg></span>Organic Visibility</div>
+      <div class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" fill="none"/></svg></span>AI Search</div>
+      <div class="pill"><span class="pill-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-4.5 7-11a7 7 0 10-14 0c0 6.5 7 11 7 11z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="10" r="2" fill="currentColor"/></svg></span>Local Authority</div>
+    </div>
+
+    <!-- Coverage cards -->
+    <div class="coverage-grid">
+      <div class="coverage-card">
+        <div class="coverage-label">SEO Management</div>
+        <div class="coverage-stat">27</div>
+        <div class="coverage-headline">Communities on Active SEO</div>
+        <div class="coverage-desc">Each community is supported with ongoing technical SEO, content development, Google Business Profile management, and local citation building.</div>
+      </div>
+      <div class="coverage-card featured">
+        <div class="coverage-label">AI SEO Coverage</div>
+        <div class="coverage-stat">8</div>
+        <div class="coverage-headline">Communities on AI SEO + SEO</div>
+        <div class="coverage-desc">Eight communities have expanded coverage with AI search visibility tracking, prompt-based discovery, and generative chat presence — preparing them for how renters search next.</div>
+      </div>
+    </div>
+
+    <div class="rally">Visibility Across Search, AI, and Local.</div>
+    <p class="rally-sub"><strong>The way renters search is changing.</strong> Traditional Google rankings still drive the bulk of organic traffic, but AI Overviews, generative search, and prompt-based discovery are increasingly part of the renter journey. This overview shows where the portfolio is strong today and where the AI SEO pilot is creating positioning for what's next.</p>
+  </section>
+
+  <!-- ============ SEO PERFORMANCE ============ -->
+  <section id="seo" class="section">
+    <div class="section-label">SEO Performance</div>
+    <h2 class="section-title">Organic Search <span class="accent">Across the Portfolio</span></h2>
+    <p class="section-intro">Across the 27 communities on active SEO management, the portfolio is showing strong directional signals — particularly in backlink growth, engagement quality, and standout traffic performance from the flagship properties.</p>
+
+    <!-- Highlight cards -->
+    <div class="highlight-grid">
+      <div class="highlight">
+        <div class="highlight-kicker">Top Traffic Growth</div>
+        <div class="highlight-name">Lorenzo DTLA</div>
+        <div class="highlight-stat">+56.4%</div>
+        <div class="highlight-detail"><strong>3,551 → 5,553</strong> sessions (Jan → Apr)</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-kicker">Backlink Authority Leader</div>
+        <div class="highlight-name">Lorenzo DTLA</div>
+        <div class="highlight-stat">770</div>
+        <div class="highlight-detail"><strong>+164</strong> new backlinks since January</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-kicker">Engagement Excellence</div>
+        <div class="highlight-name">The Willows at Ventura</div>
+        <div class="highlight-stat">94.7%</div>
+        <div class="highlight-detail">Top engagement rate across the portfolio</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-kicker">Consistent Top Performer</div>
+        <div class="highlight-name">Summit at Warner Center</div>
+        <div class="highlight-stat">2,151</div>
+        <div class="highlight-detail">Sessions in April · <strong>+18 pts</strong> engagement growth</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-kicker">Strong Upward Trend</div>
+        <div class="highlight-name">Ferrante</div>
+        <div class="highlight-stat">+12.3%</div>
+        <div class="highlight-detail"><strong>1,712 → 1,923</strong> sessions · 91% engagement</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-kicker">Portfolio-Wide Backlink Growth</div>
+        <div class="highlight-name">All Communities</div>
+        <div class="highlight-stat">+8.1%</div>
+        <div class="highlight-detail">Portfolio backlinks grew <strong>5,149 → 5,568</strong></div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--ink);margin:32px 0 14px 0;letter-spacing:-0.3px;">What's Included in SEO Management</h3>
+    <ul class="deliverables">
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Monthly website audit and fixes</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Ongoing on-site SEO and technical fixes</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>New website content & blog posts</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Monitoring and managing Google Search Console</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Monitoring keyword strategy and adjusting as needed</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Weekly Google posts</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Google Business Profile management and updating</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Building local citations</li>
+    </ul>
+
+    <h3 style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--ink);margin:40px 0 14px 0;letter-spacing:-0.3px;">Full Portfolio · April Performance</h3>
+    <p class="section-intro" style="margin-bottom:14px;">All 27 communities under active SEO management. <span style="background:var(--ghp-gold-soft);padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--ghp-navy);border:1px solid var(--ghp-gold);">+ AI SEO</span> badge indicates communities also on AI SEO Management.</p>
+    <table class="perf-table">
+      <thead>
+        <tr>
+          <th>Community</th>
+          <th>Sessions (Apr)</th>
+          <th>vs Jan</th>
+          <th>Backlinks (Apr)</th>
+          <th>vs Jan</th>
+          <th>Engagement (Apr)</th>
+        </tr>
+      </thead>
+      <tbody>
+
+      <tr>
+        <td class="row-name">Broadway Palace<span class="ai-badge">+ AI SEO</span></td>
+        <td class="num">986</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">426</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">54.9%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Canyon Country Villas</td>
+        <td class="num">646</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">118</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">63.0%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Colony Townhomes<span class="ai-badge">+ AI SEO</span></td>
+        <td class="num">934</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">173</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">85.8%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">DaVinci<span class="ai-badge">+ AI SEO</span></td>
+        <td class="num">1,441</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">481</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">58.9%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Diamond Park</td>
+        <td class="num">611</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">94</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">69.6%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Ferrante<span class="ai-badge">+ AI SEO</span></td>
+        <td class="num">1,923</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">281</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">91.0%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Park Sierra</td>
+        <td class="num">548</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">92</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">63.1%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Pasadena Park Place</td>
+        <td class="num">532</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">129</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">65.0%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Paseos Ontario</td>
+        <td class="num">234</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">283</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">53.4%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">River Ranch</td>
+        <td class="num">940</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">111</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">68.8%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Riverpark</td>
+        <td class="num">716</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">122</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">69.5%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Sand Canyon Ranch</td>
+        <td class="num">768</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">121</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">70.7%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Sand Canyon Villas</td>
+        <td class="num">831</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">95</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">65.5%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Sea View Villas</td>
+        <td class="num">170</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">134</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">92.3%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Skyline Terrace</td>
+        <td class="num">682</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">85</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">65.1%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Summit at Warner Center</td>
+        <td class="num">2,151</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">148</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">88.7%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">The Medici<span class="ai-badge">+ AI SEO</span></td>
+        <td class="num">836</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">333</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">58.9%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">The Orsini<span class="ai-badge">+ AI SEO</span></td>
+        <td class="num">1,819</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">330</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">54.6%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">The Piero<span class="ai-badge">+ AI SEO</span></td>
+        <td class="num">572</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">292</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">57.0%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">The Residences at Lorenzo</td>
+        <td class="num">168</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">73</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">51.2%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Lorenzo DTLA</td>
+        <td class="num">5,553</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">770</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">81.5%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">The Terrace</td>
+        <td class="num">452</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">141</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">65.9%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">The Village</td>
+        <td class="num">311</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">62</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">89.4%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">The Visconti</td>
+        <td class="num">431</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">295</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">57.8%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">The Willows at Ventura</td>
+        <td class="num">718</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">149</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">94.7%</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Upland Village Green</td>
+        <td class="num">—</td>
+        <td class="num"><span class="trend-flat"></span></td>
+        <td class="num">72</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">—</td>
+      </tr>
+
+      <tr>
+        <td class="row-name">The Vineyards<span class="ai-badge">+ AI SEO</span></td>
+        <td class="num">1,959</td>
+        <td class="num"><span class="trend-down">↓</span></td>
+        <td class="num">158</td>
+        <td class="num"><span class="trend-up">↑</span></td>
+        <td class="num">65.0%</td>
+      </tr>
+      </tbody>
+    </table>
+    <div class="table-note">Arrows reflect direction of change from January to April 2026 · Engagement metric where available</div>
+  </section>
+
+  <!-- ============ AI SEO PERFORMANCE ============ -->
+  <section id="ai" class="section">
+    <div class="section-label">AI SEO Performance</div>
+    <h2 class="section-title">The AI Search <span class="accent">Pilot is Working</span></h2>
+    <p class="section-intro">Eight communities are part of the expanded AI SEO program. The early results are encouraging — average position is improving across nearly every property, share of voice is climbing for the flagship communities, and sentiment is holding strong across the board.</p>
+
+    <div class="ai-callout">
+      <div class="ai-callout-kicker">Standout Result</div>
+      <div class="ai-callout-title">Position rank improved for 6 of 8 AI SEO communities.</div>
+      <div class="ai-callout-body">Broadway Palace climbed from position 4.1 to 2.1 — a <strong style="color:var(--ghp-gold);">2-point improvement</strong> in just four months. DaVinci moved from 3.4 to 1.9. The Orsini grew share of voice from 35% to 50%. The Piero continues to dominate at position 1.1–1.2, essentially #1 in AI discovery for its market.</div>
+    </div>
+
+    <!-- AI Highlights -->
+    <div class="highlight-grid">
+      <div class="highlight">
+        <div class="highlight-kicker">AI Position — Biggest Climber</div>
+        <div class="highlight-name">Broadway Palace</div>
+        <div class="highlight-stat">4.1 → 2.1</div>
+        <div class="highlight-detail"><strong>2-point improvement</strong> in average AI position</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-kicker">AI Search Dominance</div>
+        <div class="highlight-name">The Piero</div>
+        <div class="highlight-stat">Position 1.2</div>
+        <div class="highlight-detail">Holding <strong>~40%+ visibility</strong> and 50%+ SoV</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-kicker">Share of Voice Surge</div>
+        <div class="highlight-name">The Orsini</div>
+        <div class="highlight-stat">35% → 50%</div>
+        <div class="highlight-detail"><strong>+15 pts</strong> share of voice growth (Jan → Apr)</div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-kicker">Position + Visibility Win</div>
+        <div class="highlight-name">DaVinci</div>
+        <div class="highlight-stat">3.4 → 1.9</div>
+        <div class="highlight-detail"><strong>1.5-point</strong> position lift · 16% share of voice</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--ink);margin:32px 0 14px 0;letter-spacing:-0.3px;">AI SEO Performance — April</h3>
+    <table class="perf-table">
+      <thead>
+        <tr>
+          <th>Community</th>
+          <th>Visibility</th>
+          <th>Share of Voice</th>
+          <th>vs Jan</th>
+          <th>Sentiment</th>
+          <th>Position</th>
+        </tr>
+      </thead>
+      <tbody>
+
+      <tr>
+        <td class="row-name">The Piero</td>
+        <td class="num">39%</td>
+        <td class="num">50%</td>
+        <td class="num"><span class="trend-down">↓</span> <span class="trend-down">↓</span></td>
+        <td class="num">56</td>
+        <td class="num"><b>1.2</b></td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Broadway Palace</td>
+        <td class="num">4%</td>
+        <td class="num">2%</td>
+        <td class="num"><span class="trend-up">↑</span> <span class="trend-down">↓</span></td>
+        <td class="num">71</td>
+        <td class="num"><b>2.1</b></td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Colony Townhomes</td>
+        <td class="num">4%</td>
+        <td class="num">11%</td>
+        <td class="num"><span class="trend-up">↑</span> <span class="trend-up">↑</span></td>
+        <td class="num">62</td>
+        <td class="num"><b>2.1</b></td>
+      </tr>
+
+      <tr>
+        <td class="row-name">DaVinci</td>
+        <td class="num">8%</td>
+        <td class="num">16%</td>
+        <td class="num"><span class="trend-up">↑</span> <span class="trend-up">↑</span></td>
+        <td class="num">68</td>
+        <td class="num"><b>1.9</b></td>
+      </tr>
+
+      <tr>
+        <td class="row-name">Ferrante</td>
+        <td class="num">13%</td>
+        <td class="num">53%</td>
+        <td class="num"><span class="trend-up">↑</span> <span class="trend-down">↓</span></td>
+        <td class="num">64</td>
+        <td class="num"><b>1.4</b></td>
+      </tr>
+
+      <tr>
+        <td class="row-name">The Medici</td>
+        <td class="num">8%</td>
+        <td class="num">12%</td>
+        <td class="num"><span class="trend-up">↑</span> <span class="trend-up">↑</span></td>
+        <td class="num">64</td>
+        <td class="num"><b>1.7</b></td>
+      </tr>
+
+      <tr>
+        <td class="row-name">The Orsini</td>
+        <td class="num">11%</td>
+        <td class="num">50%</td>
+        <td class="num"><span class="trend-up">↑</span> <span class="trend-up">↑</span></td>
+        <td class="num">66</td>
+        <td class="num"><b>1.4</b></td>
+      </tr>
+
+      <tr>
+        <td class="row-name">The Vineyards</td>
+        <td class="num">4%</td>
+        <td class="num">10%</td>
+        <td class="num"><span class="trend-down">↓</span> <span class="trend-up">↑</span></td>
+        <td class="num">69</td>
+        <td class="num"><b>1.8</b></td>
+      </tr>
+      </tbody>
+    </table>
+    <div class="table-note">Position: lower is better (1.0 = top result) · Sentiment score 0–100 · Arrows show direction from Jan to Apr</div>
+
+    <h3 style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--ink);margin:40px 0 14px 0;letter-spacing:-0.3px;">What's Included in AI SEO Management</h3>
+    <ul class="deliverables">
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>AI-Optimized Blog Creations</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>FAQs derived from real prospect and resident questions, structured to capture featured snippets and voice/AI search</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Automated FAQ, organization, and article schema to boost eligibility for rich results</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Visibility tracking in AI Overviews and generative chat responses</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Link Citation & Brand Mention Analysis</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Competitive AI Visibility Benchmarking</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>AI GBP & Local Visibility Enhancements</li>
+              <li><span class="check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Brand Sentiment Tracking & Benchmarking</li>
+    </ul>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process" class="section">
+    <div class="section-label">Execution Process</div>
+    <h2 class="section-title">A Simple Process For <span class="accent">Ongoing Growth</span></h2>
+    <p class="section-intro">Every community on SEO and AI SEO management follows the same cycle each month — designed to identify opportunities, ship optimizations, track movement, and continually refine based on results.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Audit</div>
+        <p class="step-desc">Review technical SEO, keyword visibility, AI search presence, local authority, and competitor positioning.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Optimize</div>
+        <p class="step-desc">Update metadata, content, local signals, internal linking, and AI search discovery opportunities.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Track</div>
+        <p class="step-desc">Monitor rankings, organic traffic, AI visibility, prompt coverage, reputation signals, and technical health.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Scale</div>
+        <p class="step-desc">Use reporting insights to refine strategy, prioritize next steps, and expand visibility across the portfolio.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="partnership">
+    <div class="partnership-text">Prepared By</div>
+    <div class="partnership-logo">Impactful<span>.</span></div>
+  </div>
+
+  <footer class="footer">
+    <strong>SEO + AI SEO Portfolio Overview</strong> &nbsp;|&nbsp; GHP Management &nbsp;|&nbsp; Jan – Apr 2026
+  </footer>
+
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.nav-tab');
+  const sections = document.querySelectorAll('.section[id]');
+
+  function setActiveTab() {
+    let current = 'overview';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+    });
+    tabs.forEach(tab => {
+      tab.classList.toggle('active', tab.getAttribute('href') === '#' + current);
+    });
+  }
+
+  window.addEventListener('scroll', setActiveTab);
+</script>
+
+</body>
+</html>
